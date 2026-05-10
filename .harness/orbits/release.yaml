@@ -1,0 +1,61 @@
+package:
+    type: orbit
+    name: release
+name: Release Orbit
+description: Check release readiness and prepare release notes.
+meta:
+    file: .harness/orbits/release.yaml
+    agents_template: |
+        Use the Release Orbit when a change is ready for release preparation.
+
+        Read `docs/release.md` before release work. Check readiness evidence, summarize
+        user-visible changes, and call out release blockers separately from follow-up
+        cleanup.
+    humans_template: |
+        Release Orbit prepares a small release handoff.
+
+        Use it when docs and review work are complete enough to check release readiness.
+        The output should include release notes, checks run, blockers, and remaining
+        non-blocking follow-up work.
+    include_in_projection: true
+    include_in_write: true
+    include_in_export: true
+    include_description_in_orchestration: true
+capabilities:
+    commands:
+        paths:
+            include:
+                - commands/release/**/*.md
+    skills:
+        local:
+            paths:
+                include:
+                    - skills/release/*
+content:
+    - name: spec
+      role: rule
+      paths:
+        include:
+            - docs/release.md
+            - docs/release/**
+behavior:
+    scope:
+        projection_roles:
+            - meta
+            - subject
+            - rule
+            - process
+        write_roles:
+            - meta
+            - rule
+        export_roles:
+            - meta
+            - rule
+        orchestration_roles:
+            - meta
+            - rule
+            - process
+    orchestration:
+        include_orbit_description: true
+        materialize_agents_from_meta: true
+

@@ -1,0 +1,9 @@
+schema_version: 1
+kind: orbit_template
+template:
+    orbit_id: release
+    default_template: false
+    created_from_branch: main
+    created_from_commit: 513f488f2e28a0fb14b30bdc74fa3da91a1ede71
+    created_at: 2026-05-10T00:44:15Z
+variables: {}
